@@ -2,6 +2,8 @@
 
 南埠工作室用显微照片比对练习样板和退件，英文、法文、中文图录对凹坑的写法常有重叠。炉译保存缺陷分类、术语证据和照片说明，在来源修订或译名撤回后立刻收回失去证据的检索结果。示例资料来自虚构工作室，来源标识可在同一 SQLite 档案内追溯。
 
+看样课还能把一叠外文标签按课配成只有两个图位的对照图板：选图只取目标语已签审图说的照片，同图可多签共看，优先把互为易混的两种缺陷并置；缺基材的歧义标签标“待辨”。每课只认第一位老师签下的图板，开课后照片撤回或图说改版只让对应图位失效、重算留空，其余图位照旧，详见[看样课对照图板](docs/course-board.md)。
+
 ## 本地启动
 
 在工程目录使用 Python 3.11.2，无需安装依赖。
@@ -11,6 +13,7 @@ python3 -m unittest
 python3 -m app demo
 python3 -m app seed
 python3 -m app call cross-language-search --body '{"query":"needle hole","source_locale":"en","target_locale":"fr","material":"copper"}'
+python3 -m app call sign-course-board --role operator --body '{"course":"COURSE-LOOK-01","source_locale":"en","target_locale":"zh","signed_by":"TEACHER-LIN","labels":["pinhole","pit","blow hole"]}'
 docker compose up --build --wait
 ```
 
@@ -28,6 +31,7 @@ docker compose up --build --wait
 
 - [图录证据与签发](docs/curation.md)
 - [检索返回值](docs/alignment.md)
+- [看样课对照图板](docs/course-board.md)
 - [HTTP](docs/http.md)
 - [本地运行](docs/operating.md)
 - [SQLite 状态](docs/persistence.md)

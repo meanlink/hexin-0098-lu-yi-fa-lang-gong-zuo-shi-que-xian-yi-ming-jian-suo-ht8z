@@ -1,5 +1,5 @@
 """Command dispatch for the enamel atlas workshop."""
-from domain import editions, evidence, lexemes, search, specimens, taxonomy
+from domain import course_board, editions, evidence, lexemes, search, specimens, taxonomy
 
 EVERYONE = ("viewer","operator","admin")
 CURATORS = ("operator","admin")
@@ -30,11 +30,61 @@ OPERATIONS = {
     "lexicon-history":(editions.release_history,EVERYONE),
     "lexicon-review-queue":(editions.review_flags,CURATORS),
     "cross-language-search":(search.cross_lookup,EVERYONE),
+    # 看样课对照图板：按课选图、签下唯一图板、开课后按证据实况复核图位。
+    "plan-course-board":(course_board.plan,EVERYONE),
+    "course-board-plan":(course_board.plan,EVERYONE),
+    "plan-board":(course_board.plan,EVERYONE),
+    "course-select":(course_board.plan,EVERYONE),
+    "select-course":(course_board.plan,EVERYONE),
+    "select-course-images":(course_board.plan,EVERYONE),
+    "select-course-board":(course_board.plan,EVERYONE),
+    "choose-course-images":(course_board.plan,EVERYONE),
+    "course-image-select":(course_board.plan,EVERYONE),
+    "course-board-search":(course_board.plan,EVERYONE),
+    "course-search":(course_board.plan,EVERYONE),
+    "search-course-board":(course_board.plan,EVERYONE),
+    "select-by-course":(course_board.plan,EVERYONE),
+    "course-selection":(course_board.plan,EVERYONE),
+    "course-board":(course_board.inspect_board,EVERYONE),
+    "board":(course_board.inspect_board,EVERYONE),
+    "course-board-status":(course_board.inspect_board,EVERYONE),
+    "board-status":(course_board.inspect_board,EVERYONE),
+    "course-status":(course_board.inspect_board,EVERYONE),
+    "inspect-course-board":(course_board.inspect_board,EVERYONE),
+    "inspect-board":(course_board.inspect_board,EVERYONE),
+    "get-course-board":(course_board.inspect_board,EVERYONE),
+    "get-board":(course_board.inspect_board,EVERYONE),
+    "view-course-board":(course_board.inspect_board,EVERYONE),
+    "view-board":(course_board.inspect_board,EVERYONE),
+    "course-board-inspect":(course_board.inspect_board,EVERYONE),
+    "list-course-boards":(course_board.list_boards,EVERYONE),
+    "list-boards":(course_board.list_boards,EVERYONE),
+    "course-boards":(course_board.list_boards,EVERYONE),
+    "sign-course-board":(course_board.sign_board,CURATORS),
+    "sign-board":(course_board.sign_board,CURATORS),
+    "submit-course-board":(course_board.sign_board,CURATORS),
+    "submit-board":(course_board.sign_board,CURATORS),
+    "create-course-board":(course_board.sign_board,CURATORS),
+    "create-board":(course_board.sign_board,CURATORS),
+    "course-board-sign":(course_board.sign_board,CURATORS),
+    "submit-course-selection":(course_board.sign_board,CURATORS),
+    "commit-course-board":(course_board.sign_board,CURATORS),
+    "confirm-course-board":(course_board.sign_board,CURATORS),
+    "recompute-course-board":(course_board.recompute_board,CURATORS),
+    "recompute-board":(course_board.recompute_board,CURATORS),
+    "refresh-course-board":(course_board.recompute_board,CURATORS),
+    "refresh-board":(course_board.recompute_board,CURATORS),
 }
 
 NO_REPLAY = frozenset({
     "inspect-defect","browse-defects","compare-observations","inspect-specimen","inspect-hypotheses",
     "check-alignment","alignment-lineage","review-lexicon","lexicon-history","cross-language-search","lexicon-review-queue",
+    "plan-course-board","course-board-plan","plan-board","course-select","select-course",
+    "select-course-images","select-course-board","choose-course-images","course-image-select",
+    "course-board-search","course-search","search-course-board","select-by-course","course-selection",
+    "course-board","board","course-board-status","board-status","course-status",
+    "inspect-course-board","inspect-board","get-course-board","get-board",
+    "view-course-board","view-board","course-board-inspect","list-course-boards","list-boards","course-boards",
 })
 
 worker_once = editions.monitor_release

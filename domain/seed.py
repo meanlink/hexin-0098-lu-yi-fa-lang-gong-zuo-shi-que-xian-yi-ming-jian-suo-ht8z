@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from domain import editions, evidence, lexemes, search, specimens, taxonomy
+from domain import course_board, editions, evidence, lexemes, search, specimens, taxonomy
 
 DIRECTORY = Path(__file__).resolve().parents[1]/"fixtures"
 SENSES = {
@@ -118,10 +118,25 @@ def request(case="pin",**overrides):
     return {"query":load_fixture("queries.json")[case],"source_locale":"en","target_locale":"fr",**overrides}
 
 
+def course_board_demo(conn):
+    """Replay a lesson board: pair the confusable PIN/BLOW senses, mark the
+    substrate-less ``pit`` label 待辨, then invalidate one slot after withdrawal."""
+    body = {"course": "COURSE-LOOK-SAMPLE", "source_locale": "en", "target_locale": "zh",
+            "signed_by": "TEACHER-LIN",
+            "labels": ["pinhole", {"text": "针孔", "locale": "zh"}, "pit",
+                       "blow hole", {"text": "深凹坑", "locale": "zh"}]}
+    signed = course_board.sign_board(conn, body)
+    specimens.hide_plate(conn, {"plate": "PLATE-PIN-17", "expected_revision": 1,
+                                "reason": "看样课开课后撤回针孔对照照片"})
+    recomputed = course_board.recompute_board(conn, {"course": body["course"]})
+    return {"signed_board": signed, "after_withdrawal_recompute": recomputed}
+
+
 def demo(conn):
     good = search.cross_lookup(conn,request("pin",material="copper"))
     ambiguous = search.cross_lookup(conn,request("pit"))
     explained = search.cross_lookup(conn,request("pit",material="steel"))
     lexemes.withdraw(conn,{"claim":"EN-NEEDLE","expected_decision":1,"reason":"Misprinted wording in shipping worksheet"})
     dirty = search.cross_lookup(conn,request("pin",material="copper"))
-    return {"aligned":good,"two_possible_senses":ambiguous,"with_substrate":explained,"after_withdrawal":dirty}
+    return {"aligned":good,"two_possible_senses":ambiguous,"with_substrate":explained,
+            "after_withdrawal":dirty,"course_board":course_board_demo(conn)}
